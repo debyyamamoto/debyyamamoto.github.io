@@ -69,6 +69,15 @@ body.rodando .topo{height:0;padding-top:0;opacity:0}
 #ar-trab[aria-pressed="true"]{background:var(--gold-deep);color:var(--bg)}
 @keyframes troca{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
 .area.trocou{animation:troca .35s ease-out}
+/* a vizinha: link para a Matcha Livraria (../livraria/), pílula de vidro; no celular, só o ícone */
+.topo .area{margin-left:auto}
+.vizinho{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 10px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;color:var(--acc-deep);
+  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s var(--mola),color .3s}
+.vizinho svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vizinho span{font-family:var(--display);font-style:italic;font-weight:600;font-size:14.5px;font-variation-settings:"SOFT" 100}
+.vizinho:hover{transform:translateY(-1px)}
+.topo .vizinho.some{max-height:none}
+@media (max-width:560px){.vizinho{width:36px;padding:0;justify-content:center}.vizinho span{display:none}}
 
 /* ---------- palco: três faixas — meta em cima, o copo no espaço do meio (#zona), painel embaixo ---------- */
 /* café 3D: a cena ocupa a tela inteira, atrás de tudo; a câmera enquadra o copo na #zona */
