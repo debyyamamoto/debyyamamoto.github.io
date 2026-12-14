@@ -1,7 +1,7 @@
 /* Service worker do Matcha Pomodoro.
    TODA publicação troca a versão abaixo (vN → vN+1). Sem isso, o iPhone continua
    mostrando a versão antiga. Se criar um arquivo novo, coloque-o em ARQUIVOS. */
-const CACHE = "matcha-pomodoro-v15";
+const CACHE = "matcha-pomodoro-v16";
 /* Three.js (copo 3D). Mesma URL do importmap do index.html. */
 const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
 const ARQUIVOS = [

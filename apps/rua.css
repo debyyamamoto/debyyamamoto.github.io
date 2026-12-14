@@ -1,0 +1,142 @@
+/* Minha rua — a página inicial dos apps. Mesma identidade do Matcha Pomodoro: paleta matcha,
+   Fraunces/Nunito/Pixelify, grão de papel, pílulas de vidro e o céu conforme a hora do dia.
+   Cada app é uma lojinha desenhada em CSS; as cores de cada loja vêm do lojas.js (--toldo1…). */
+:root{
+  --bg:#eff0d6; --surface:#fbfbee; --line:#d9dcb4;
+  --fg:#1f3d1c; --muted:#5f6d4c; --ink:#1f3d1c;
+  --matcha:#8fb339; --matcha-deep:#2f5d1e;
+  --rose:#e3889a; --lilac:#8f6fc0; --gold:#d9a441; --butter:#f4efa8; --wood:#b07a4c;
+  --chao:#d8d0bb; --meiofio:#c4baa0; --grao:.07;
+  --display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --pixel:"Pixelify Sans", ui-monospace, monospace;
+  --body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mola:cubic-bezier(.2,.8,.2,1);
+  /* céu da tarde (o padrão); os outros períodos estão logo abaixo */
+  --ceu1:#79aee0; --ceu2:#d3e6f2; --tit:#1f3d1c; --tit2:#2f5d1e; --sombra:#f4efa8; --astro:#fff1b0; --astro-y:46px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#11200f; --surface:#1a2e18; --line:#2f4a2b;
+  --fg:#eef0d0; --muted:#a8b78f; --ink:#0b150a;
+  --matcha:#a9cf5c; --matcha-deep:#cfe78f;
+  --chao:#3a3a30; --meiofio:#2c2c24; --grao:.05; color-scheme:dark}}
+html[data-periodo="manha"]{--ceu1:#9fc3e8;--ceu2:#f7dcc0;--astro:#ffe08a;--astro-y:120px}
+html[data-periodo="entardecer"]{--ceu1:#6d6aa8;--ceu2:#f2a37a;--tit:#fbf3dc;--tit2:#f4efa8;--sombra:#1f3d1c;--astro:#f7b267;--astro-y:150px}
+html[data-periodo="noite"]{--ceu1:#1a1533;--ceu2:#3a2d55;--tit:#fbf3dc;--tit2:#f4efa8;--sombra:#1f3d1c;--astro:#f3efd8;--astro-y:40px}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+/* o céu atrás de tudo (fixo, sem background-attachment, que falha no iPhone) */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(var(--ceu1),var(--ceu2));transition:background .8s}
+html[data-periodo="noite"] body::before{background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff8 99%,transparent),radial-gradient(1.5px 1.5px at 28% 8%,#fff9 99%,transparent),
+  radial-gradient(2px 2px at 44% 22%,#fffa 99%,transparent),radial-gradient(1.5px 1.5px at 63% 12%,#fff8 99%,transparent),
+  radial-gradient(2px 2px at 81% 26%,#fff9 99%,transparent),radial-gradient(1.5px 1.5px at 92% 9%,#fff8 99%,transparent),
+  radial-gradient(1.5px 1.5px at 7% 38%,#fff6 99%,transparent),radial-gradient(1.5px 1.5px at 71% 40%,#fff6 99%,transparent),
+  linear-gradient(var(--ceu1),var(--ceu2))}
+/* grão de papel por cima de tudo (igual ao pomodoro); não pega toques */
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:var(--grao);background-size:180px 180px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-color-scheme: dark){body::after{filter:invert(1)}}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;font-variation-settings:"SOFT" 100;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* ---------- céu: saudação, título, sol/lua e nuvens ---------- */
+.ceu{position:relative;text-align:center;padding:calc(5svh + 10px) 18px 2svh}
+.saudacao{display:inline-block;margin:0 0 10px;font-family:var(--pixel);font-size:14px;color:#1f3d1c;background:color-mix(in srgb,#f3efd8 82%,transparent);padding:3px 14px;border-radius:999px}
+.titulo{font-weight:900;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(58px,17vw,128px);line-height:.86;letter-spacing:-.03em;color:var(--tit);text-shadow:0 .05em 0 var(--sombra);transition:color .6s}
+.titulo em{font-style:italic;font-weight:800;color:var(--tit2)}
+.sub{max-width:30em;margin:14px auto 0;font-size:15px;font-weight:600;color:var(--tit);opacity:.85;transition:color .6s}
+.astro{position:absolute;z-index:-1;right:max(7%,calc(50% - 470px));top:var(--astro-y);width:62px;height:62px;border-radius:50%;background:var(--astro);
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--astro) 25%,transparent),0 0 50px 8px color-mix(in srgb,var(--astro) 45%,transparent);transition:top 1s var(--mola),background .8s}
+/* no celular o sol/lua fica pequeno no canto, longe do título */
+@media (max-width:700px){.astro{width:40px;height:40px;right:18px;top:calc(var(--astro-y) * .25)}}
+/* lua: a sombra recorta um crescente */
+html[data-periodo="noite"] .astro{box-shadow:inset -14px -6px 0 0 #d9d2b4,0 0 40px 4px #f3efd833}
+.nuvem{position:absolute;z-index:-1;height:26px;border-radius:999px;background:#fbfbf3;opacity:.85;animation:passa 60s linear infinite}
+.nuvem::before,.nuvem::after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}
+.nuvem::before{left:18%;width:44%;height:200%}
+.nuvem::after{left:48%;width:34%;height:150%}
+.n1{width:120px;top:16%;left:-140px}
+.n2{width:84px;top:44%;left:-100px;animation-duration:85s;animation-delay:-40s;opacity:.7}
+html[data-periodo="noite"] .nuvem{opacity:.12}
+html[data-periodo="entardecer"] .nuvem{background:#fbe1cf}
+@keyframes passa{to{transform:translateX(calc(100vw + 260px))}}
+
+/* ---------- a calçada e as lojas ---------- */
+.calcada{--fh:240px;position:relative;flex:1;display:flex;flex-direction:column;padding-top:2svh}
+/* chão: meio-fio e lajotas, começando na base das fachadas */
+.calcada::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(2svh + var(--fh));bottom:0;
+  background:linear-gradient(var(--meiofio) 0 10px,transparent 10px),repeating-linear-gradient(90deg,transparent 0 58px,color-mix(in srgb,var(--fg) 6%,transparent) 58px 60px),var(--chao)}
+.lojas{list-style:none;margin:0;padding:12px 18px 8px;display:grid;grid-auto-flow:column;grid-auto-columns:min(80vw,330px);gap:22px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lojas::-webkit-scrollbar{display:none}
+@media (min-width:900px){
+  .lojas{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;width:100%;max-width:1080px;margin:0 auto;padding:12px 28px 8px;gap:32px}
+}
+.loja{scroll-snap-align:center;display:flex}
+.loja-link{flex:1;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:14px}
+.loja-link:focus-visible{outline-offset:6px}
+
+/* fachada: varal de luzinhas, placa, toldo listrado com babado, vitrine e porta */
+.fachada{position:relative;display:block;height:var(--fh);margin:0 6px;border-radius:12px 12px 0 0;background:var(--parede);
+  box-shadow:inset 0 10px 0 color-mix(in srgb,var(--moldura) 85%,transparent),inset 0 -8px 0 color-mix(in srgb,#000 10%,transparent),0 -2px 0 color-mix(in srgb,var(--moldura) 30%,transparent)}
+.placa{position:absolute;left:50%;top:20px;transform:translateX(-50%);max-width:88%;padding:2px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:#fbf3dc;border:3px solid var(--moldura);border-radius:4px;color:var(--placa);font-family:var(--pixel);font-weight:700;font-size:16px;line-height:1.3}
+.toldo{position:absolute;left:-12px;right:-12px;top:56px;height:40px;border-radius:8px 8px 0 0;z-index:2;
+  background:repeating-linear-gradient(90deg,var(--toldo1) 0 24px,var(--toldo2) 24px 48px);box-shadow:0 10px 12px -10px #0007;transition:transform .4s var(--mola)}
+.toldo::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;
+  background:radial-gradient(circle at 12px 0,var(--toldo1) 11.5px,transparent 12px) 0 0/48px 12px repeat-x,radial-gradient(circle at 36px 0,var(--toldo2) 11.5px,transparent 12px) 0 0/48px 12px repeat-x}
+.vitrine{position:absolute;left:9%;bottom:16px;width:48%;top:122px;display:grid;place-items:center;border:5px solid var(--moldura);border-radius:6px 6px 3px 3px;
+  background:linear-gradient(160deg,#fbf0cf,#e8c27e);color:var(--icone);transition:box-shadow .8s}
+.vitrine::after{content:"";position:absolute;left:-9px;right:-9px;bottom:-12px;height:7px;border-radius:3px;background:var(--moldura)}
+.vitrine svg{width:58%;max-height:84%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--mola)}
+.vao{position:absolute;right:9%;bottom:0;width:26%;top:112px;border:5px solid var(--moldura);border-bottom:0;border-radius:10px 10px 0 0;
+  background:linear-gradient(#f7d48f,#e8a95a);perspective:400px}
+.porta{position:absolute;inset:0;border-radius:5px 5px 0 0;background:var(--porta);transform-origin:left center;transition:transform .5s var(--mola);
+  box-shadow:inset 0 0 0 4px color-mix(in srgb,#000 14%,transparent)}
+.porta::before{content:"";position:absolute;left:18%;right:18%;top:12%;height:30%;border-radius:4px;background:color-mix(in srgb,#fbf0cf 75%,transparent)}
+.porta::after{content:"";position:absolute;right:12%;top:56%;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+/* varal de luzinhas: só no fim de tarde e à noite */
+.varal{position:absolute;left:-14px;right:-14px;top:-16px;height:16px;opacity:0;transition:opacity .8s;
+  background:radial-gradient(circle at 12px 11px,#ffe08a 3.5px,transparent 4px) 0 0/30px 16px repeat-x,
+             radial-gradient(ellipse 60% 100% at 50% 0,transparent 70%,color-mix(in srgb,var(--fg) 45%,transparent) 72%,transparent 80%) 0 -4px/30px 12px repeat-x}
+html[data-periodo="entardecer"] .varal,html[data-periodo="noite"] .varal{opacity:1;filter:drop-shadow(0 0 4px #ffd36b)}
+html[data-periodo="noite"] .vitrine{box-shadow:0 0 28px 6px #ffd36b66}
+
+/* passar o mouse ou focar: a porta abre, o toldo sobe um tiquinho e o ícone pula */
+.loja-link:hover .porta,.loja-link:focus-visible .porta{transform:rotateY(-62deg)}
+.loja-link:hover .toldo,.loja-link:focus-visible .toldo{transform:translateY(-3px)}
+.loja-link:hover .vitrine svg,.loja-link:focus-visible .vitrine svg{transform:translateY(-4px) rotate(-4deg)}
+.loja-link:active .porta{transform:rotateY(-80deg)}
+
+/* plaquinha de vidro na calçada, como o painel do pomodoro */
+.info{flex:1;display:flex;flex-direction:column;gap:6px;margin-top:26px;padding:16px 18px 14px;border-radius:26px;
+  background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid color-mix(in srgb,var(--surface) 80%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 18px 40px -24px color-mix(in srgb,var(--ink) 60%,transparent)}
+.info h2{font-size:26px;line-height:1.05;font-weight:800;color:var(--fg)}
+.info h2 em{font-style:italic;font-weight:600;color:var(--muted)}
+.desc{margin:0;font-size:14px;color:var(--muted)}
+.resumo{list-style:none;margin:4px 0 0;padding:8px 12px;display:grid;gap:2px;border-radius:14px;font-size:14px;font-weight:700;
+  background:color-mix(in srgb,var(--toldo1) 12%,var(--surface));color:color-mix(in srgb,var(--toldo1) 70%,var(--fg))}
+.resumo li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resumo li::before{content:"✦ ";color:var(--toldo1)}
+@media (prefers-color-scheme: dark){.resumo{color:var(--fg);background:color-mix(in srgb,var(--toldo1) 28%,var(--surface))}}
+.entrar{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:999px;
+  font-family:var(--display);font-weight:700;font-size:16px;font-variation-settings:"SOFT" 100;background:var(--toldo1);color:#f3efd8;
+  box-shadow:0 4px 0 color-mix(in srgb,var(--toldo1) 60%,#000);transition:transform .12s,box-shadow .12s}
+.info .entrar{margin-top:10px}
+.entrar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--mola)}
+.loja-link:hover .entrar svg{transform:translateX(3px)}
+.loja-link:active .entrar{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--toldo1) 60%,#000)}
+
+.dica{align-self:center;margin:6px 0 0;font-family:var(--pixel);font-size:13px;color:#1f3d1c;background:color-mix(in srgb,#f3efd8 85%,transparent);padding:3px 12px;border-radius:999px;animation:acena 1.8s ease-in-out infinite}
+@keyframes acena{50%{transform:translateX(4px)}}
+
+.rodape{background:var(--chao);text-align:center;padding:18px 22px calc(22px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted)}
+.rodape p{max-width:36em;margin:0 auto 6px}
+.rodape a{font-family:var(--display);font-style:italic;font-weight:700;font-size:15px;color:var(--fg)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

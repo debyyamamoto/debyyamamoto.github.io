@@ -1,0 +1,17 @@
+{
+  "id": "/apps/",
+  "name": "Minha rua",
+  "short_name": "Minha rua",
+  "description": "Os meus apps numa rua só: Matcha Pomodoro, Matcha Livraria e o Diário do estágio.",
+  "lang": "pt-BR",
+  "start_url": "/apps/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eff0d6",
+  "theme_color": "#eff0d6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

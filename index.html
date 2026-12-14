@@ -120,6 +120,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cwin ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font:22px/1.3 VT323,monospace}
 .cwin a{color:var(--bar1);overflow-wrap:anywhere}
 footer{background:var(--hill2);color:#eaf6e4;text-align:center;font:18px VT323,monospace;padding:12px}
+footer a{color:inherit;text-underline-offset:3px}
 </style>
 <section class="contact" id="contact">
   <div class="top"><svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 60C220 0 520 0 700 40S900 70 1000 40V80H0Z" fill="#5fb04b"/></svg></div>
@@ -135,7 +136,7 @@ footer{background:var(--hill2);color:#eaf6e4;text-align:center;font:18px VT323,m
     </div>
   </div>
 </section>
-<footer>Déborah's World · v1.2</footer>
+<footer>Déborah's World · v1.2 · <a href="apps/" data-t="apps">my little apps street →</a></footer>
 
 <style>
 #cw{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgb(29 27 46/.35);padding:16px}
@@ -313,7 +314,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
  en:{back:'Back to the sky',h1:"Hello, welcome to Déborah's World",sub:'Computer Science student at UFMG and junior data scientist.',hn:'Move your mouse to push the clouds away',hnT:'Drag your finger to push the clouds away',
-  down:'scroll down',ch:"Let's talk?",note:'In the next version this folder opens for real: files, images and something to play with.',abf:'about_me.txt',abh:"Hi! I'm Déborah.",
+  down:'scroll down',apps:'my little apps street →',ch:"Let's talk?",note:'In the next version this folder opens for real: files, images and something to play with.',abf:'about_me.txt',abh:"Hi! I'm Déborah.",
   ab1:"I'm a Computer Science student at UFMG, driven by understanding how to solve real-world problems through code and everything around it: logical reasoning, data and machine learning.",
   ab2:'I chose computing because I like maths and logic. Since then I have been deepening the foundations of computing, data structures and algorithms, which taught me to analyse any problem, break it into smaller parts and solve it in a robust and efficient way.',
   ab3:"Today I am a research fellow in a partnership between DCC/UFMG and the Public Prosecutor's Office of Minas Gerais (MPMG), where I apply AI and graph analysis to find suspicious patterns in large volumes of data and support investigations into organised crime, in the development of the PHARUS platform.",
@@ -321,7 +322,7 @@ const T={
   ab5:'I also lived the routine of data at corporate scale as a Data Delivery intern at RHI Magnesita, working in an international team during a real migration of systems to the cloud.',
   ab6:'What connects these experiences is the same interest: data is only worth something when it becomes a reliable decision, in an investigation, in health or in any system in production.'},
  pt:{back:'Voltar ao céu',h1:'Olá, bem-vindo ao mundo da Déborah',sub:'Estudante de Ciência da Computação na UFMG e cientista de dados júnior.',hn:'Passe o mouse para afastar as nuvens',hnT:'Arraste o dedo para afastar as nuvens',
-  down:'role para baixo',ch:'Vamos conversar?',note:'Na próxima versão esta pasta abre de verdade: arquivos, imagens e algo para interagir.',abf:'sobre_mim.txt',abh:'Olá! Eu sou a Déborah.',
+  down:'role para baixo',apps:'a rua dos meus apps →',ch:'Vamos conversar?',note:'Na próxima versão esta pasta abre de verdade: arquivos, imagens e algo para interagir.',abf:'sobre_mim.txt',abh:'Olá! Eu sou a Déborah.',
   ab1:'Sou estudante de Ciência da Computação na UFMG, motivada por entender como resolver problemas do mundo real por meio de código e tudo que o envolve: raciocínio lógico, dados, machine learning.',
   ab2:'Decidi estudar computação por gostar de matemática e lógica, e desde então venho aprofundando as bases da computação, estruturas de dados e algoritmos. Isso me deu a capacidade de analisar qualquer problema, quebrá-lo em partes menores e resolvê-lo de forma robusta e eficiente.',
   ab3:'Atualmente sou bolsista de pesquisa numa parceria entre o DCC/UFMG e o Ministério Público de Minas Gerais (MPMG), onde aplico IA e análise de grafos para identificar padrões suspeitos em grandes volumes de dados e apoiar investigações de crime organizado, no desenvolvimento da plataforma PHARUS.',

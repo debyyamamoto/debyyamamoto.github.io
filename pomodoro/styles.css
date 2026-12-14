@@ -61,6 +61,19 @@ body.rodando .topo{height:0;padding-top:0;opacity:0}
 .marca{font-family:var(--display);font-weight:800;font-size:25px;line-height:1;letter-spacing:-.02em;font-variation-settings:"SOFT" 100;color:var(--acc-deep);transition:color .3s;white-space:nowrap}
 .marca em{font-weight:400;font-size:.74em;letter-spacing:0;color:var(--muted);margin-left:3px}
 @media (max-width:400px){.marca em{display:none}}
+/* o nome no topo leva de volta para a Minha rua (../apps/), com o ícone de lojinha */
+a.marca{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border-radius:10px}
+.marca .loja{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+a.marca:hover .loja{transform:translateY(-2px)}
+/* celular: o topo não cabe com o nome inteiro (área + livraria). Até 560px some o "pomodoro";
+   até 440px o link vira uma pílula de vidro só com a lojinha, espelhando a da livraria */
+@media (max-width:560px){.marca em{display:none}}
+@media (max-width:440px){
+  a.marca{flex:none;width:36px;height:36px;justify-content:center;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
+    background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  a.marca > span{display:none}
+  .marca .loja{width:19px;height:19px}
+}
 .area,.modes{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);
   background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .area .small{display:inline-flex;align-items:center;gap:6px;border:none;padding:6px 13px;font-size:13px;font-weight:700;color:var(--muted);background:transparent;transition:background-color .25s,color .25s}

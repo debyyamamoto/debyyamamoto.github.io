@@ -67,11 +67,19 @@
       const agora = Date.now();
       pacote.itens.forEach((o, n) => {
         if (ja.has(chaveLivro(o))) return;
-        lista.push({ id: novoId(), criado: new Date(agora - n * 1000).toISOString(), status: 'quero ler', ...o });
+        lista.push({ id: novoId(), criado: new Date(agora - n * 1000).toISOString(), status: pacote.status || 'quero ler', ...o });
       });
       d.importados.push(pacote.chave);
       mudou = true;
     }
+    return mudou;
+  }
+
+  /* Filmes ganharam status ("assisti" / "quero ver") em dez/2026, com a lista da planilha.
+     Os que já estavam no arquivo foram todos assistidos. */
+  function migrarFilmes(d) {
+    let mudou = false;
+    for (const f of d.filmes) if (!f.status) { f.status = 'assisti'; mudou = true; }
     return mudou;
   }
 
@@ -99,7 +107,8 @@
 
   let db = DEMO ? dadosDemo() : carregar();
   const antesDaMeta = new Set(db.livros.map((i) => i.id));
-  if (!DEMO && (ajustarPlano(db) | importarMetas(db))) salvar();
+  const filmesMigrados = migrarFilmes(db);
+  if (!DEMO && (filmesMigrados | ajustarPlano(db) | importarMetas(db))) salvar();
   // capas dos livros que acabaram de chegar da planilha (com calma, um por vez)
   const semCapa = db.livros.filter((i) => !antesDaMeta.has(i.id) && !i.capa).map((i) => i.id);
 
@@ -108,6 +117,13 @@
   const C_NOTA = { id: 'nota', rotulo: 'nota', tipo: 'estrelas' };
   const C_COMENT = { id: 'comentario', rotulo: 'o que ficou comigo', tipo: 'textarea' };
   const NUMEROS = ['nota', 'ano', 'temporada', 'episodio'];
+  // filmes e séries: detalhes que vêm da planilha (ficam recolhidos no formulário)
+  const C_DETALHES = [
+    { id: 'tipo', rotulo: 'tipo (filme, anime, documentário…)', mais: true },
+    { id: 'paises', rotulo: 'país', mais: true },
+    { id: 'origem', rotulo: 'lista', mais: true },
+    { id: 'sobre', rotulo: 'por que vale a pena', tipo: 'textarea', mais: true },
+  ];
   const COLECOES = {
     livros: {
       titulo: 'livros',
@@ -127,19 +143,35 @@
     },
     filmes: {
       titulo: 'filmes',
-      status: null,
-      campos: [C_TITULO, { id: 'ano', rotulo: 'ano', tipo: 'number' }, { id: 'data', rotulo: 'assisti em', tipo: 'date', padrao: 'hoje' }, C_NOTA, C_COMENT],
-      meta: (i) => esc([i.ano, i.data && `visto em ${fmtCurta(i.data)}`].filter(Boolean).join(' · ')),
-      sub: (l) => `${l.length} ${l.length === 1 ? 'filme assistido' : 'filmes assistidos'}`,
+      // "assisti" primeiro: uma ficha nova continua sendo um filme que ela acabou de ver
+      status: ['assisti', 'quero ver'],
+      feito: 'assisti',
+      campos: [C_TITULO, { id: 'ano', rotulo: 'ano', tipo: 'number' }, { id: 'status', rotulo: 'status', tipo: 'status' }, { id: 'data', rotulo: 'assisti em', tipo: 'date' }, C_NOTA, C_COMENT, ...C_DETALHES],
+      mais: 'detalhes',
+      meta: (i) => esc([i.ano, i.tipo && i.tipo !== 'filme' && i.tipo, i.status === 'assisti' && i.data && `visto em ${fmtCurta(i.data)}`].filter(Boolean).join(' · ')),
+      detalhe: (i) => esc([i.origem, i.paises].filter(Boolean).join(' · ')),
+      sub: (l) => {
+        const vistos = l.filter((i) => i.status === 'assisti').length;
+        return `${vistos} ${vistos === 1 ? 'filme assistido' : 'filmes assistidos'} · ${l.filter((i) => i.status === 'quero ver').length} na lista`;
+      },
       vazio: 'qual foi o último filme que você assistiu? ✦',
     },
     series: {
       titulo: 'séries',
       status: ['assistindo', 'pausada', 'terminada', 'quero ver'],
       feito: 'terminada',
-      campos: [C_TITULO, { id: 'temporada', rotulo: 'temporada', tipo: 'number', padrao: 1 }, { id: 'episodio', rotulo: 'episódio', tipo: 'number', padrao: 1 }, { id: 'status', rotulo: 'status', tipo: 'status' }, { id: 'data', rotulo: 'terminei em', tipo: 'date' }, C_NOTA, C_COMENT],
-      meta: (i) => `temporada ${esc(i.temporada || 1)} · episódio ${esc(i.episodio || 1)}`,
-      sub: (l) => `${l.filter((i) => i.status === 'assistindo').length} em andamento · ${l.filter((i) => i.status === 'terminada').length} terminadas`,
+      campos: [C_TITULO, { id: 'temporada', rotulo: 'temporada', tipo: 'number', padrao: 1 }, { id: 'episodio', rotulo: 'episódio', tipo: 'number', padrao: 1 }, { id: 'status', rotulo: 'status', tipo: 'status' }, { id: 'data', rotulo: 'terminei em', tipo: 'date' }, C_NOTA, C_COMENT,
+        { id: 'ano', rotulo: 'ano', tipo: 'number', mais: true }, ...C_DETALHES],
+      mais: 'detalhes',
+      // na lista de "quero ver" ainda não há temporada/episódio: mostra o ano e o tipo
+      meta: (i) => i.status === 'quero ver'
+        ? esc([i.ano, i.tipo && i.tipo !== 'série' && i.tipo].filter(Boolean).join(' · '))
+        : `temporada ${esc(i.temporada || 1)} · episódio ${esc(i.episodio || 1)}`,
+      detalhe: (i) => esc([i.origem, i.paises].filter(Boolean).join(' · ')),
+      sub: (l) => {
+        const lista = l.filter((i) => i.status === 'quero ver').length;
+        return `${l.filter((i) => i.status === 'assistindo').length} em andamento · ${l.filter((i) => i.status === 'terminada').length} terminadas${lista ? ` · ${lista} na lista` : ''}`;
+      },
       vazio: 'nenhuma série por aqui ainda ✦',
     },
   };
@@ -527,7 +559,7 @@
     return `<form class="ficha-form" data-colecao="${id}">
       <p class="form-titulo">${item ? `editando “${esc(item.titulo)}”` : 'nova ficha'}</p>
       <div class="form-grade">${campos}</div>
-      ${mais.length ? `<details class="form-mais" ${abertos ? 'open' : ''}><summary>meta e detalhes</summary><div class="form-grade">${mais.map(campoHTML).join('')}</div></details>` : ''}
+      ${mais.length ? `<details class="form-mais" ${abertos ? 'open' : ''}><summary>${cfg.mais || 'meta e detalhes'}</summary><div class="form-grade">${mais.map(campoHTML).join('')}</div></details>` : ''}
       <div class="form-acoes">
         <button type="button" class="btn" data-acao="cancelar">cancelar</button>
         <button type="submit" class="btn btn-cheio">${item ? 'salvar alterações' : 'guardar no arquivo'}</button>
@@ -941,7 +973,7 @@
     $('#folha-titulo').textContent = `Memórias de ${ano}`;
     const doAno = (i) => (i.data || i.criado || '').startsWith(ano);
     const livros = db.livros.filter((i) => i.status === 'lido' && doAno(i));
-    const filmes = db.filmes.filter(doAno);
+    const filmes = db.filmes.filter((i) => i.status !== 'quero ver' && doAno(i));
     const series = db.series.filter((i) => i.status !== 'quero ver' && (doAno(i) || (i.criado || '').startsWith(ano)));
     const lotus = Object.entries(db.dev).filter(([k, v]) => v.feito && k.startsWith(ano)).length;
     const paises = new Set(livros.map((l) => l.pais).filter((p) => p && INFO.has(p)));

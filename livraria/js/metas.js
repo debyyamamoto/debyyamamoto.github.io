@@ -1,8 +1,11 @@
 /*
- * Desafio de leitura 2027, da planilha dela ("Desafio de leitura 2027 - Livros 2027.csv").
- * Entra uma vez só na estante (app.js → importarMetas), sem apagar nem duplicar nada:
- * livros com o mesmo título e autor que já estão no arquivo são pulados.
- * meta: "2027-01" … "2027-12" para o livro do mês, "2027-extra" para os extras.
+ * Desafio 2027, das planilhas dela ("Desafio de leitura 2027 - Livros 2027.csv" e
+ * "Desafio de leitura 2027 - Filmes e séries.csv").
+ * Cada pacote entra uma vez só no arquivo (app.js → importarMetas), sem apagar nem duplicar
+ * nada: o que tiver o mesmo título de algo que já está na coleção é pulado.
+ * status: o status de quem chega sem um (padrão "quero ler"); o item pode trazer o seu.
+ * Livros — meta: "2027-01" … "2027-12" para o livro do mês, "2027-extra" para os extras.
+ * Filmes e séries — tipo, paises (texto livre), origem (a lista da planilha) e sobre (por que vale a pena).
  */
 window.METAS = [
   {
@@ -28,6 +31,64 @@ window.METAS = [
       { meta: '2027-extra', titulo: 'Mandíbula', autor: 'Mónica Ojeda', pais: 'EC', origem: 'TikTok @luucomlivros', idioma: 'português', sobre: 'contemporâneo; sombrio, quase terror' },
       { meta: '2027-extra', titulo: 'A Cidade do Sol (A Thousand Splendid Suns)', autor: 'Khaled Hosseini', pais: 'AF', origem: 'sua sugestão', idioma: 'inglês', sobre: 'saga de duas mulheres em Cabul; leitura pesada' },
       { meta: '2027-extra', titulo: 'A Amiga Genial', autor: 'Elena Ferrante', pais: 'IT', origem: 'sua sugestão', idioma: 'português', sobre: 'ler antes da 1ª temporada da série' },
+    ],
+  },
+  {
+    chave: 'filmes-2027',
+    colecao: 'filmes',
+    status: 'quero ver',
+    itens: [
+      { titulo: 'Matrix', ano: 1999, tipo: 'filme', paises: 'EUA', origem: 'comece por aqui', sobre: 'Referência constante em conversas de tecnologia e IA' },
+      { titulo: 'O Poderoso Chefão', ano: 1972, tipo: 'filme', paises: 'EUA', origem: 'comece por aqui', sobre: 'Um dos filmes mais citados da história; cenas e falas viraram meme' },
+      { titulo: 'Interestelar', ano: 2014, tipo: 'filme', paises: 'EUA', origem: 'comece por aqui', sobre: 'Ficção científica do Nolan que todo mundo comenta; física e emoção' },
+      { titulo: 'Parasita', ano: 2019, tipo: 'filme', paises: 'Coreia do Sul', origem: 'comece por aqui', sobre: 'Primeiro filme não falado em inglês a vencer o Oscar de Melhor Filme', status: 'assisti' },
+      { titulo: 'A Viagem de Chihiro', ano: 2001, tipo: 'anime', paises: 'Japão', origem: 'comece por aqui', sobre: 'Porta de entrada do Studio Ghibli; venceu o Oscar de animação', status: 'assisti' },
+      { titulo: 'Cidade de Deus', ano: 2002, tipo: 'filme', paises: 'Brasil', origem: 'comece por aqui', sobre: 'O filme brasileiro mais conhecido lá fora' },
+      { titulo: 'Ainda Estou Aqui', ano: 2024, tipo: 'filme', paises: 'Brasil', origem: 'comece por aqui', sobre: 'Venceu o Oscar de filme internacional; assunto no Brasil inteiro', status: 'assisti' },
+      { titulo: 'O Agente Secreto', ano: 2025, tipo: 'filme', paises: 'Brasil', origem: 'comece por aqui', sobre: 'Filme brasileiro premiado em Cannes, muito comentado' },
+      { titulo: 'Oppenheimer', ano: 2023, tipo: 'filme', paises: 'EUA', origem: 'comece por aqui', sobre: 'Venceu o Oscar de Melhor Filme; ciência e história' },
+      { titulo: 'A Odisseia', ano: 2026, tipo: 'filme', paises: 'EUA', origem: 'comece por aqui', sobre: 'Novo filme do Nolan, um dos mais comentados de 2026' },
+      { titulo: 'AlphaGo', ano: 2017, tipo: 'documentário', paises: 'EUA', origem: 'comece por aqui', sobre: 'A IA da DeepMind contra o campeão mundial de Go; ótimo para conversa de trabalho' },
+      { titulo: 'De Volta para o Futuro', ano: 1985, tipo: 'filme', paises: 'EUA', origem: 'clássicos', sobre: 'Clássico leve e divertido, cheio de referências' },
+      { titulo: 'Pulp Fiction', ano: 1994, tipo: 'filme', paises: 'EUA', origem: 'clássicos', sobre: 'O filme mais famoso do Tarantino' },
+      { titulo: 'Star Wars: Uma Nova Esperança', ano: 1977, tipo: 'filme', paises: 'EUA', origem: 'clássicos', sobre: 'Base de metade das referências da cultura pop' },
+      { titulo: 'O Senhor dos Anéis: A Sociedade do Anel', ano: 2001, tipo: 'filme', paises: 'EUA / Nova Zelândia', origem: 'clássicos', sobre: 'Primeiro da trilogia que muita gente reassiste todo ano' },
+      { titulo: 'Forrest Gump', ano: 1994, tipo: 'filme', paises: 'EUA', origem: 'clássicos', sobre: 'Muito citado; passa por várias décadas da história americana' },
+      { titulo: 'Clube da Luta', ano: 1999, tipo: 'filme', paises: 'EUA', origem: 'clássicos', sobre: 'Cheio de frases famosas e de discussões sobre o final' },
+      { titulo: 'Titanic', ano: 1997, tipo: 'filme', paises: 'EUA', origem: 'clássicos', sobre: 'Todo mundo conhece as cenas; vale ver inteiro uma vez' },
+      { titulo: 'A Origem', ano: 2010, tipo: 'filme', paises: 'EUA', origem: 'recentes', sobre: 'Sonhos dentro de sonhos; o final ainda gera debate' },
+      { titulo: 'Tudo em Todo o Lugar ao Mesmo Tempo', ano: 2022, tipo: 'filme', paises: 'EUA', origem: 'recentes', sobre: 'Venceu o Oscar de Melhor Filme; multiverso e família' },
+      { titulo: 'Barbie', ano: 2023, tipo: 'filme', paises: 'EUA', origem: 'recentes', sobre: 'Fenômeno de 2023, junto com Oppenheimer' },
+      { titulo: 'Duna', ano: 2021, tipo: 'filme', paises: 'EUA', origem: 'recentes', sobre: 'Ficção científica épica; tem continuação' },
+      { titulo: 'Vingadores: Ultimato', ano: 2019, tipo: 'filme', paises: 'EUA', origem: 'recentes', sobre: 'Fecha a fase principal da Marvel; muito citado' },
+      { titulo: 'Pecadores', ano: 2025, tipo: 'filme', paises: 'EUA', origem: 'recentes', sobre: 'Um dos filmes mais comentados de 2025' },
+      { titulo: 'Uma Batalha Após a Outra', ano: 2025, tipo: 'filme', paises: 'EUA', origem: 'recentes', sobre: 'Um dos filmes mais comentados de 2025' },
+      { titulo: 'Central do Brasil', ano: 1998, tipo: 'filme', paises: 'Brasil', origem: 'brasil', sobre: 'Clássico do cinema brasileiro, com Fernanda Montenegro' },
+      { titulo: 'O Auto da Compadecida', ano: 2000, tipo: 'filme', paises: 'Brasil', origem: 'brasil', sobre: 'Comédia que todo brasileiro cita; ganhou continuação' },
+      { titulo: 'Tropa de Elite', ano: 2007, tipo: 'filme', paises: 'Brasil', origem: 'brasil', sobre: 'Falas que viraram parte da língua; venceu o Urso de Ouro em Berlim' },
+      { titulo: 'Meu Amigo Totoro', ano: 1988, tipo: 'anime', paises: 'Japão', origem: 'anime', sobre: 'O personagem símbolo do Studio Ghibli' },
+      { titulo: 'Your Name (Kimi no Na wa)', ano: 2016, tipo: 'anime', paises: 'Japão', origem: 'anime', sobre: 'Um dos animes mais populares de todos os tempos' },
+      { titulo: 'O Dilema das Redes', ano: 2020, tipo: 'documentário', paises: 'EUA', origem: 'documentários', sobre: 'Como as redes sociais prendem a nossa atenção' },
+      { titulo: 'The Thinking Game', ano: 2024, tipo: 'documentário', paises: 'Reino Unido', origem: 'documentários', sobre: 'Bastidores da DeepMind; conversa direto com a sua área' },
+      { titulo: 'Free Solo', ano: 2018, tipo: 'documentário', paises: 'EUA', origem: 'documentários', sobre: 'Escalada sem corda; venceu o Oscar de documentário' },
+      { titulo: 'Professor Polvo', ano: 2020, tipo: 'documentário', paises: 'África do Sul', origem: 'documentários', sobre: 'Venceu o Oscar de documentário; leve e bonito' },
+      { titulo: 'Senna', ano: 2010, tipo: 'documentário', paises: 'Reino Unido', origem: 'documentários', sobre: 'A história do Ayrton Senna contada com imagens reais' },
+    ],
+  },
+  {
+    chave: 'series-2027',
+    colecao: 'series',
+    status: 'quero ver',
+    itens: [
+      { titulo: 'Black Mirror', ano: 2011, tipo: 'série', paises: 'Reino Unido', origem: 'comece por aqui', sobre: 'Episódios independentes sobre tecnologia; dá para ver só alguns' },
+      { titulo: 'Death Note', ano: 2006, tipo: 'anime', paises: 'Japão', origem: 'anime', sobre: 'Série curta e viciante; ótima porta de entrada para anime' },
+      { titulo: 'Attack on Titan', ano: 2013, tipo: 'anime', paises: 'Japão', origem: 'anime', sobre: 'Um dos animes mais comentados da última década' },
+      { titulo: 'Breaking Bad', ano: 2008, tipo: 'série', paises: 'EUA', origem: 'séries', sobre: 'Citada como uma das melhores séries já feitas' },
+      { titulo: 'The Office', ano: 2005, tipo: 'série', paises: 'EUA', origem: 'séries', sobre: 'Comédia de escritório; fonte infinita de memes no trabalho' },
+      { titulo: 'Stranger Things', ano: 2016, tipo: 'série', paises: 'EUA', origem: 'séries', sobre: 'Uma das séries mais populares da Netflix' },
+      { titulo: 'Friends', ano: 1994, tipo: 'série', paises: 'EUA', origem: 'séries', sobre: 'Clássico das sitcoms; também ajuda no inglês' },
+      { titulo: 'One Piece', ano: 2023, tipo: 'série', paises: 'EUA / Japão', origem: 'séries', sobre: 'Versão live action do anime gigante; temporada 2 em alta em 2026' },
+      { titulo: 'A Amiga Genial', ano: 2018, tipo: 'série', paises: 'Itália', origem: 'séries', sobre: 'Baseada nos livros da Ferrante; ver depois de ler o 1º livro' },
     ],
   },
 ];
